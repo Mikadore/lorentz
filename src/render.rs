@@ -35,20 +35,6 @@ pub fn draw_scene(
             draw_axes(&mut d3);
         }
 
-        d3.draw_cube(
-            Vector3::ZERO,
-            params.cube_size,
-            params.cube_size,
-            params.cube_size,
-            Color::SKYBLUE,
-        );
-        d3.draw_cube_wires(
-            Vector3::ZERO,
-            params.cube_size,
-            params.cube_size,
-            params.cube_size,
-            Color::BLUE,
-        );
         d3.draw_cylinder_ex(
             to_raylib_vec3(cylinder.0),
             to_raylib_vec3(cylinder.1),
