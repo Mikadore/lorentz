@@ -17,7 +17,12 @@ impl Default for RenderParams {
     }
 }
 
-pub fn draw_scene(d: &mut RaylibDrawHandle<'_>, camera: Camera3D, params: &RenderParams) {
+pub fn draw_scene(
+    d: &mut RaylibDrawHandle<'_>,
+    camera: Camera3D,
+    params: &RenderParams,
+    cylinder: (glam::Vec3, glam::Vec3),
+) {
     d.draw_mode3D(camera, |mut d3| {
         if params.show_grid {
             d3.draw_grid(20, 1.0);
@@ -41,7 +46,19 @@ pub fn draw_scene(d: &mut RaylibDrawHandle<'_>, camera: Camera3D, params: &Rende
             params.cube_size,
             Color::BLUE,
         );
+        d3.draw_cylinder_ex(
+            to_raylib_vec3(cylinder.0),
+            to_raylib_vec3(cylinder.1),
+            0.25,
+            0.25,
+            24,
+            Color::ORANGE,
+        );
     });
+}
+
+fn to_raylib_vec3(value: glam::Vec3) -> Vector3 {
+    Vector3::new(value.x, value.y, value.z)
 }
 
 fn draw_axes(d: &mut impl RaylibDraw3D) {

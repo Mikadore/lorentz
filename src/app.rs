@@ -9,12 +9,13 @@ pub struct App {
     sim_params: SimParams,
     render_params: RenderParams,
     ui_state: UiState,
+    ui_font: Option<Font>,
     camera: Camera3D,
     paused: bool,
 }
 
 impl App {
-    pub fn new() -> Self {
+    pub fn new(ui_font: Option<Font>) -> Self {
         let camera =
             Camera3D::perspective(Vector3::new(6.0, 5.0, 6.0), Vector3::ZERO, Vector3::Y, 45.0);
 
@@ -23,6 +24,7 @@ impl App {
             sim_params: SimParams::default(),
             render_params: RenderParams::default(),
             ui_state: UiState::default(),
+            ui_font,
             camera,
             paused: false,
         }
@@ -48,13 +50,19 @@ impl App {
     pub fn draw(&mut self, d: &mut RaylibDrawHandle<'_>) {
         d.clear_background(Color::RAYWHITE);
 
-        render::draw_scene(d, self.camera, &self.render_params);
+        render::draw_scene(d, self.camera, &self.render_params, self.sim.cylinder());
         ui::draw_panel(
             d,
             &mut self.ui_state,
             &mut self.sim_params,
             &mut self.render_params,
         );
-        ui::draw_hud(d, &self.sim, &self.sim_params, self.paused);
+        ui::draw_hud(
+            d,
+            &self.sim,
+            &self.sim_params,
+            self.paused,
+            self.ui_font.as_ref(),
+        );
     }
 }
