@@ -1,3 +1,4 @@
+use crate::sim::RenderState;
 use raylib::prelude::*;
 
 #[derive(Debug, Clone, Copy)]
@@ -21,8 +22,10 @@ pub fn draw_scene(
     d: &mut RaylibDrawHandle<'_>,
     camera: Camera3D,
     params: &RenderParams,
-    cylinder: (glam::Vec3, glam::Vec3),
+    state: &RenderState<'_>,
 ) {
+    let cylinder = state.cylinder();
+
     d.draw_mode3D(camera, |mut d3| {
         if params.show_grid {
             d3.draw_grid(20, 1.0);

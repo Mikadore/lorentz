@@ -1,5 +1,6 @@
 use crate::physics;
 use glam::Vec3;
+use std::marker::PhantomData;
 
 #[derive(Debug, Clone, Copy)]
 pub struct SimParams {
@@ -21,6 +22,19 @@ pub struct Sim {
     cylinder_end: Vec3,
 }
 
+#[derive(Debug, Clone, Copy)]
+pub struct RenderState<'a> {
+    cylinder_start: Vec3,
+    cylinder_end: Vec3,
+    _sim: PhantomData<&'a Sim>,
+}
+
+impl RenderState<'_> {
+    pub fn cylinder(&self) -> (Vec3, Vec3) {
+        (self.cylinder_start, self.cylinder_end)
+    }
+}
+
 impl Sim {
     pub fn new() -> Self {
         Self::default()
@@ -30,8 +44,12 @@ impl Sim {
         self.elapsed
     }
 
-    pub fn cylinder(&self) -> (Vec3, Vec3) {
-        (self.cylinder_start, self.cylinder_end)
+    pub fn render_state(&self) -> RenderState<'_> {
+        RenderState {
+            cylinder_start: self.cylinder_start,
+            cylinder_end: self.cylinder_end,
+            _sim: PhantomData,
+        }
     }
 
     pub fn step(&mut self, params: &SimParams, dt: f32) {

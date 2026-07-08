@@ -50,7 +50,8 @@ impl App {
     pub fn draw(&mut self, d: &mut RaylibDrawHandle<'_>) {
         d.clear_background(Color::RAYWHITE);
 
-        render::draw_scene(d, self.camera, &self.render_params, self.sim.cylinder());
+        let render_state = self.sim.render_state();
+        render::draw_scene(d, self.camera, &self.render_params, &render_state);
         ui::draw_panel(
             d,
             &mut self.ui_state,
