@@ -6,6 +6,8 @@ edition = "2024"
 [dependencies]
 color-eyre = "0.6.5"
 glam = "0.30.10"
-raylib = { version = "6.0.0", features = ["full"] }
+# Avoid raylib's "full" feature: it enables SUPPORT_CUSTOM_FRAME_CONTROL,
+# which requires manual buffer swaps and event polling.
+raylib = { version = "6.0.0", features = ["raygui", "glam", "mint"] }
 tracing = "0.1.44"
 tracing-subscriber = "0.3.23"
